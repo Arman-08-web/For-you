@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: pop 0.6s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    color: #ff4d6d;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #555;
+    font-size: 15px;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .open-btn {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  .open-btn:hover {
+    transform: scale(1.05);
+  }
+
+  .yes {
+    background: #38b000;
+    color: white;
+  }
+
+  .no {
+    background: #d00000;
+    color: white;
+    position: absolute;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="page1">
+  <h1>Hey You 💫</h1>
+<p>
+  I made this little space just for you.<br>
+  No pressure, no expectations — just a smile, a moment,
+  and a reminder that you truly matter to me 💖
+</p>
+
+  <button class="open-btn" onclick="nextPage()">Open My Heart 💕</button>
+</div>
+
+<div class="card" id="page2" style="display:none;">
+<h1>Just One Thought 💌</h1>
+<p>
+  If life gives us many moments together,<br>
+  would you like to share some of yours with me? 🌸
+</p>
+
+
+  <button class="yes" onclick="yesPage()">YES 💖</button>
+  <button class="no" id="noBtn">NO 🙈</button>
+</div>
+
+<div class="card" id="page3" style="display:none;">
+ <h1>That Means a Lot 💕</h1>
+<p>
+  Thank you for this moment 🌷<br>
+  No matter where life takes us,
+  your smile, your presence,
+  and your happiness will always be special to me ✨
+</p>
+
+</div>
+
+<script>
+  function nextPage() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+  }
+
+  function yesPage() {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page3").style.display = "block";
+  }
+
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("click", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+});
+
+</script>
+
+</body>
+</html>
